@@ -214,7 +214,9 @@ for (const n of ['look', 'accent']) { const p = pickIn(n, look[n] || (n === 'loo
 sysDark.addEventListener('change', paint); paint();
 
 /* ---------- The rest ---------- */
-$('.menu').addEventListener('click', (e) => { if (e.target.closest('a')) $('.menu').open = false; });
+const folds = [...document.querySelectorAll('.menu, .langs')];
+document.addEventListener('click', (e) => folds.forEach((d) => { if (d.open && (!d.contains(e.target) || e.target.closest('a'))) d.open = false; }));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') folds.forEach((d) => { d.open = false; }); });
 document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) $('.menu').open = false; });
 new IntersectionObserver(([e]) => $('.dock').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe($('.hero .get'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { keep(); video.pause(); } }); addEventListener('pagehide', keep);
