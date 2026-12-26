@@ -1,7 +1,7 @@
 // The player works like the app's: same areas, same distances, same limits (ui/player/PlayerShell.kt).
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const D = JSON.parse($('#data').textContent), T = D.player, root = document.documentElement;
-const still = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width: 700px)');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, soft = (k) => k * k * (3 - 2 * k);
 const clock = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 const put = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -10,7 +10,7 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 
 const stage = $('#stage'), screen = $('#screen'), video = $('#video'), seek = $('#seek'), hud = $('#hud'), toast = $('#toast'), cue = $('#cue');
 const S = { film: 0, live: false, bright: 0.5, volume: 1, rate: 1, zoom: 1, x: 0, y: 0, cc: true, fill: true, seen: {}, size: 1, style: 1 };
-let at = store.get('nido.at', {}), ghost = false;
+let at = store.get('nido.at', {});
 
 /* ---------- Sound: past 100% the page amplifies, with a limiter behind it ---------- */
 let ctx, gain;
@@ -65,14 +65,12 @@ function load(i, play) {
   setFill(!!f.fill); setRate(1); cue.hidden = true; $('#line').hidden = true;
   $('#file').textContent = f.name + '.mp4'; $('#len').textContent = clock(f.len); seek.max = f.len * 10; $('#cc').classList.toggle('lit', !!f.lines && S.cc);
   const t = at[f.id]; if (t > 2 && t < f.len - 2) { video.currentTime = t; if (play) say(put(T.from, { t: clock(t) })); }
-  $$('.card').forEach((c) => c.classList.toggle('on', +c.dataset.film === S.film));
   if (play) begin();
   tick();
 }
 function go(t) { video.currentTime = clamp(t, 0, long() - 0.05); if (video.ended || !S.live) S.live = true; $('#head').hidden = true; stage.classList.add('live'); tick(); }
-/* Remembered like in the app: per film, unless incognito is on. */
-function keep() { if (ghost || !S.live) return; const t = video.currentTime; if (t > 2 && t < long() - 2) at[film().id] = Math.round(t * 10) / 10; else delete at[film().id]; store.set('nido.at', at); marks(); }
-function marks() { D.films.forEach((f, i) => { const c = $('[data-film="' + i + '"]'), t = ghost ? 0 : at[f.id] || 0; c.style.setProperty('--at', t / f.len); $('small', c).textContent = t ? put(D.shelf.at, { t: clock(t) }) : c.dataset.note; }); }
+/* Remembered like in the app: per film. */
+function keep() { if (!S.live) return; const t = video.currentTime; if (t > 2 && t < long() - 2) at[film().id] = Math.round(t * 10) / 10; else delete at[film().id]; store.set('nido.at', at); }
 
 const CUES = [['bright', 10.4, 13.9], ['zoom', 14.2, 18.2], ['volume', 20.4, 26], ['shot', 32.4, 35.8]];
 let saved = 0;
@@ -92,7 +90,7 @@ function tick() {
 let frame; const loop = () => { tick(); frame = requestAnimationFrame(loop); };
 video.addEventListener('play', () => { stage.classList.add('playing'); $('#toggle').innerHTML = icon('pause'); $('#toggle').setAttribute('aria-label', T.pause); cancelAnimationFrame(frame); loop(); });
 video.addEventListener('pause', () => { stage.classList.remove('playing'); $('#toggle').innerHTML = icon('play'); $('#toggle').setAttribute('aria-label', T.play); cancelAnimationFrame(frame); tick(); keep(); wake(); });
-video.addEventListener('ended', () => { delete at[film().id]; if (!ghost) store.set('nido.at', at); marks(); setBright(0.5, true); setZoom(1, 0, 0, true); if (!S.film) { S.live = false; stage.classList.remove('live', 'quiet'); $('#head').hidden = false; video.load(); tick(); } });
+video.addEventListener('ended', () => { delete at[film().id]; store.set('nido.at', at); setBright(0.5, true); setZoom(1, 0, 0, true); if (!S.film) { S.live = false; stage.classList.remove('live', 'quiet'); $('#head').hidden = false; video.load(); tick(); } });
 video.addEventListener('loadedmetadata', () => { video.playbackRate = S.rate; });
 video.addEventListener('error', () => { if (S.live) { say(T.lost); stage.classList.remove('playing'); } });
 
@@ -190,31 +188,23 @@ function shoot() {
 }
 $('#shot').addEventListener('click', shoot);
 
-/* ---------- The library ---------- */
-$$('.card').forEach((c) => { c.dataset.note = $('small', c).textContent; c.addEventListener('click', () => { load(+c.dataset.film, true); stage.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'end' }); scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); }); });
-$('#filter').addEventListener('input', (e) => { const q = e.target.value.trim().toLowerCase(); let n = 0; $$('.card').forEach((c) => { const hit = $('b', c).textContent.toLowerCase().includes(q); c.hidden = !hit; n += hit; }); $('#shelfsay').textContent = n ? '' : put(D.shelf.none, { q: e.target.value.trim() }); });
-$('#ghost').addEventListener('change', (e) => { ghost = e.target.checked; $('#shelfsay').textContent = ghost ? D.shelf.offP : ''; marks(); });
-
-/* ---------- The gesture map ---------- */
-const map = $('#map'), pic = $('.map__pic img'), fingers = $$('.finger'), mh = $('.hud', map), next = $('.map__next'); let act = 0;
-function sayMap(kind, part, text, hot) { $('span', mh).innerHTML = kind ? icon(kind) : ''; $('b', mh).style.width = part * 100 + '%'; $('em', mh).textContent = text; mh.classList.toggle('plain', !kind); mh.classList.toggle('hot', !!hot); mh.classList.add('on'); }
-const finger = (i, x, y, o) => { fingers[i].style.transform = 'translate(' + x * map.clientWidth + 'px,' + y * map.clientHeight + 'px)'; fingers[i].style.opacity = o; };
-const MOVES = {
-  bright: [2200, (k) => { finger(0, 0.1, mix(0.66, 0.24, k), 1); pic.style.filter = 'brightness(' + mix(0.8, 2.5, k) + ')'; sayMap('bright', mix(0.3, 0.95, k), Math.round(mix(30, 95, k)) + '%'); }],
-  volume: [2200, (k) => { finger(0, 0.9, mix(0.66, 0.24, k), 1); const v = mix(0.6, 2, k); sayMap('volume', v / 2, Math.round(v * 100) + '%', v > 1); }],
-  swap: [1500, (k) => { finger(0, 0.5, mix(0.7, 0.3, k), 1); pic.style.transform = 'translateY(' + -k * 100 + '%)'; next.style.transform = 'translateY(' + (1 - k) * 100 + '%)'; }],
-  seek: [2200, (k) => { finger(0, mix(0.3, 0.72, k), 0.5, 1); const t = 12 + k * 28; sayMap('', 0, clock(t) + '  +' + Math.round(k * 28)); pic.style.transform = 'scale(1.15) translateX(' + mix(4, -4, k) + '%)'; }],
-  tap: [1500, (k) => { const n = Math.min(3, Math.floor(k * 3.99)); finger(0, 0.76, 0.5, (k * 4) % 1 < 0.55 ? 1 : 0.2); sayMap('', 0, n ? '+' + n * 10 : '+0'); }],
-  speed: [2400, (k) => { finger(0, mix(0.45, 0.68, clamp(k * 1.6 - 0.6, 0, 1)), 0.52, 1); sayMap('', 0, D.speeds[Math.round(mix(4, 6, clamp(k * 1.6 - 0.6, 0, 1)))] + '×'); }],
-  zoom: [2600, (k) => { const s = mix(1, 5, k), d = mix(0.05, 0.2, k); finger(0, 0.6 - d, 0.55 + d * 0.8, 1); finger(1, 0.6 + d, 0.55 - d * 0.8, 1); pic.style.transformOrigin = '71% ' + (map.clientHeight > map.clientWidth ? 57 : 56.500) + '%'; pic.style.filter = 'brightness(' + mix(1, 1.7, k) + ')'; pic.style.transform = 'scale(' + s + ')'; sayMap('', 0, Math.round(s * 100) + '%'); }],
-  exit: [1300, (k) => { const o = (k * 2.6) % 1 < 0.5 ? 1 : 0.15; finger(0, 0.44, 0.5, o); finger(1, 0.56, 0.46, o); pic.style.opacity = k > 0.75 ? mix(1, 0, (k - 0.75) * 4) : 1; }],
-};
-function demo(k) {
-  const id = ++act, [ms, run] = MOVES[k]; clearTimeout(map.timer); mh.classList.remove('on'); pic.removeAttribute('style'); next.removeAttribute('style'); fingers.forEach((f) => { f.style.opacity = 0; }); $$('[data-move]').forEach((b) => b.classList.toggle('on', b.dataset.move === k));
-  ease(ms, (e) => { if (id === act) run(e); }, () => { if (id !== act) return; fingers.forEach((f) => { f.style.opacity = 0; }); map.timer = setTimeout(() => { if (id === act) { mh.classList.remove('on'); pic.style.transition = 'transform .5s, filter .5s, opacity .5s'; pic.style.transform = pic.style.filter = pic.style.opacity = ''; next.style.transition = 'transform .5s'; next.style.transform = ''; $$('[data-move]').forEach((b) => b.classList.remove('on')); } }, 1300); });
+/* ---------- The app on the phones: recordings, one after another ---------- */
+const tour = $('#tour'), steps = $$('[data-clip]'), path = tour.getAttribute('src').replace(/find\.mp4$/, ''); let picked = false, halted = still.matches;
+const clips = $$('.clip'), inView = new Set();
+function run(v) { if (!halted && inView.has(v)) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }
+function stepTo(k) {
+  steps.forEach((b) => { const on = b.dataset.clip === k; b.setAttribute('aria-pressed', String(on)); b.style.removeProperty('--p'); if (on) $('#stepsay').textContent = $('span', b).textContent; });
+  tour.poster = path + k + '.webp'; tour.src = path + k + '.mp4'; run(tour);
 }
-$$('[data-move]').forEach((b) => b.addEventListener('click', () => { demo(b.dataset.move); if (phone.matches && b.closest('.moves__list')) map.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); }));
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); if (!still.matches) demo('bright'); } }, { threshold: 0.6 }).observe(map);
+function halt(h) { halted = h; $('#tourstop').textContent = h ? D.tour.play : D.tour.pause; clips.forEach(run); }
+steps.forEach((b) => b.addEventListener('click', () => { picked = true; halted = false; halt(false); stepTo(b.dataset.clip); }));
+$('#tourstop').addEventListener('click', () => halt(!halted));
+tour.addEventListener('timeupdate', () => { const b = $('[data-clip][aria-pressed=true]'); if (tour.duration) b.style.setProperty('--p', tour.currentTime / tour.duration * 100 + '%'); });
+// Left alone it goes on to the next one; a clip somebody chose repeats.
+tour.addEventListener('ended', () => { if (picked) { tour.currentTime = 0; run(tour); return; } const i = steps.findIndex((b) => b.getAttribute('aria-pressed') === 'true'); stepTo(steps[(i + 1) % steps.length].dataset.clip); });
+const watch = new IntersectionObserver((es) => es.forEach((e) => { inView[e.isIntersecting ? 'add' : 'delete'](e.target); run(e.target); }), { threshold: 0.3 });
+clips.forEach((v) => watch.observe(v)); if (halted) halt(true);
+new IntersectionObserver(([e]) => { if (!e.isIntersecting && !video.paused) video.pause(); }).observe(stage);
 
 /* ---------- Looks ---------- */
 const sysDark = matchMedia('(prefers-color-scheme: dark)'), pickIn = (n, v) => $('input[name=' + n + '][value=' + v + ']');
@@ -226,8 +216,8 @@ sysDark.addEventListener('change', paint); paint();
 /* ---------- The rest ---------- */
 $('.menu').addEventListener('click', (e) => { if (e.target.closest('a')) $('.menu').open = false; });
 document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) $('.menu').open = false; });
-new IntersectionObserver(([e]) => $('.dock').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe($('#take'));
+new IntersectionObserver(([e]) => $('.dock').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe($('.hero .get'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { keep(); video.pause(); } }); addEventListener('pagehide', keep);
 addEventListener('resize', () => setZoom(S.zoom, S.x, S.y, true));
-S.live = false; load(0, false); marks();
+S.live = false; load(0, false);
 if (at.lantern > 2) { $('#big').setAttribute('aria-label', put(T.resume, { t: clock(at.lantern) })); say(put(T.resume, { t: clock(at.lantern) })); }

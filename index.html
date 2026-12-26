@@ -27,88 +27,84 @@
 <a class="skip" href="#main">跳到內容</a>
 <header class="bar">
   <a class="brand" href="#main"><img src="assets/icon.webp" alt="" width="40" height="40"><span>Nido Player</span></a>
-  <nav><a href="#shelf">片庫</a><a href="#moves">手勢</a><a href="#nas">NAS</a><a href="#look">外觀</a><a href="#faq">常見問題</a></nav>
-  <details class="menu"><summary>選單</summary><div><a href="#shelf">片庫</a><a href="#moves">手勢</a><a href="#nas">NAS</a><a href="#look">外觀</a><a href="#faq">常見問題</a><a class="menu__lang" href="en/" lang="en">English</a></div></details>
+  <nav><a href="#moves">手勢</a><a href="#nas">NAS</a><a href="#clean">功能</a><a href="#look">外觀</a><a href="#faq">常見問題</a></nav>
+  <details class="menu"><summary>選單</summary><div><a href="#moves">手勢</a><a href="#nas">NAS</a><a href="#clean">功能</a><a href="#look">外觀</a><a href="#faq">常見問題</a><a class="menu__lang" href="en/" lang="en">English</a></div></details>
   <a class="get get--bar" href="https://play.google.com/store/apps/details?id=com.yongdong.padplayer&amp;hl=zh-TW">免費下載</a>
   <a class="lang" href="en/" lang="en" hreflang="en">English</a>
 </header>
 <main id="main">
-<section class="stage" id="stage" aria-label="Nido Player 試玩" data-size="1" data-style="1">
-  <div class="screen" id="screen"><video id="video" playsinline preload="none" crossorigin="anonymous" poster="assets/still/lantern.webp" src="assets/film/lantern.mp4"></video></div>
-  <div class="shade"></div>
-  <div class="edge edge--l" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zM11 2h2v3h-2zM11 19h2v3h-2zM2 11h3v2H2zM19 11h3v2h-3zM4.200 5.600l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 17.700l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 6.300l2.100-2.100 1.400 1.400-2.100 2.100zM4.200 18.400l2.100-2.100 1.400 1.400-2.100 2.100z"/></svg><i></i><span>亮度</span></div>
-  <div class="edge edge--r" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500h3.500L12 5v14l-5.500-4.500H3zM14 8.200a4.600 4.600 0 0 1 0 7.600zM15.500 4.500a8.300 8.300 0 0 1 0 15v-2.100a6.300 6.300 0 0 0 0-10.800z"/></svg><i></i><span>音量</span></div>
-  <div class="hud" id="hud" aria-hidden="true"><div><span id="hudicon"></span><i><b id="hudbar"></b></i><em id="hudnum"></em></div><p id="hudwarn">音量超過 100% 可能損壞喇叭</p></div>
-  <p class="toast" id="toast" role="status"></p>
-  <button class="big" id="big" type="button" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c0-1 1.1-1.6 2-1.1l10 6.7c.8.5.8 1.7 0 2.2l-10 6.8c-.9.6-2-.1-2-1.1z"/></svg></button>
-  <div class="snap" id="snap" hidden><img alt=""><div><p>截好了，只有畫面，沒有按鈕</p><a download>存下來</a></div></div>
-  <div class="speeds" id="speeds" role="group" aria-label="播放速度" hidden><button type="button" data-speed="0.5" aria-pressed="false">0.5×</button><button type="button" data-speed="0.75" aria-pressed="false">0.75×</button><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="1.5" aria-pressed="false">1.5×</button><button type="button" data-speed="2" aria-pressed="false">2×</button><button type="button" data-speed="3" aria-pressed="false">3×</button><button type="button" data-speed="4" aria-pressed="false">4×</button></div>
-  <div class="foot">
-    <button class="cue" id="cue" type="button" hidden></button>
-    <div class="subs">
-      <h1 class="sub" id="head"><span><b>手機看片</b> <b>一個播放器就夠</b></span></h1>
-      <p class="sub sub--line" id="line" hidden><span></span></p>
-    </div>
-    <div class="ctl" id="ctl">
-      <input class="seek" id="seek" type="range" min="0" max="460" value="0" aria-label="播放進度">
-      <button type="button" id="prev" aria-label="上一部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.4v14H6zM19 6.2v11.6c0 .9-1 1.4-1.7.9L9.5 13c-.6-.5-.6-1.4 0-1.9l7.8-5.8c.7-.5 1.7 0 1.7.9z"/></svg></button>
-      <button type="button" id="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c0-1 1.1-1.6 2-1.1l10 6.7c.8.5.8 1.7 0 2.2l-10 6.8c-.9.6-2-.1-2-1.1z"/></svg></button>
-      <button type="button" id="next" aria-label="下一部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.600 5H18v14h-2.400zM5 6.2v11.600c0 .9 1 1.400 1.700.9l7.800-5.800c.6-.5.6-1.400 0-1.900L6.700 5.300C6 4.800 5 5.300 5 6.200z"/></svg></button>
-      <span class="time"><b id="now">00:00</b><i> / <span id="len">00:46</span></i></span>
-      <span class="file" id="file">留一盞燈.mp4</span>
-      <button type="button" class="rate" id="rate" aria-label="播放速度" aria-expanded="false">1×</button>
-      <button type="button" id="cc" aria-label="字幕" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.500 5h15A2.500 2.500 0 0 1 22 7.500v9a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 16.500v-9A2.500 2.500 0 0 1 4.500 5zM5 11.500v1.800h4v-1.800zm6 0v1.800h8v-1.800zM5 14.700v1.800h8v-1.800zm10 0v1.800h4v-1.800z"/></svg></button>
-      <button type="button" id="shot" aria-label="截圖"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 4.500h6l1.500 2H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.500a2 2 0 0 1 2-2h3.500zM12 9a4.200 4.200 0 1 0 0 8.400A4.200 4.200 0 0 0 12 9zm0 2a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400z"/></svg></button>
-      <button type="button" id="fit" aria-label="畫面比例"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 5h15A2.500 2.500 0 0 1 22 7.500v9a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 16.500v-9A2.500 2.500 0 0 1 4.500 5zm0 2a.5.5 0 0 0-.5.5v9c0 .3.2.5.5.5h15a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5zM13.500 8.500H18V13h-1.800v-2.700h-2.700zM6 11h1.800v2.700h2.700v1.800H6z"/></svg></button>
-      <button type="button" id="full" aria-label="全螢幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
-      <div class="ccbox" id="ccbox" hidden>
-        <p>字幕</p><div role="group" aria-label="字幕"><button type="button" data-cc="1" aria-pressed="true">開啟</button><button type="button" data-cc="0" aria-pressed="false">關閉</button></div>
-        <p>字幕大小</p><div role="group" aria-label="字幕大小"><button type="button" data-size="0" aria-pressed="false">S</button><button type="button" data-size="1" aria-pressed="true">M</button><button type="button" data-size="2" aria-pressed="false">L</button><button type="button" data-size="3" aria-pressed="false">XL</button></div>
-        <p>字幕樣式</p><div role="group" aria-label="字幕樣式"><button type="button" data-style="0" aria-pressed="false">半透</button><button type="button" data-style="1" aria-pressed="true">描邊</button><button type="button" data-style="2" aria-pressed="false">黑底</button></div>
-      </div>
-    </div>
+<section class="hero" id="hero">
+  <div class="hero__say">
+    <h1><b>手機看片</b> <b>一個播放器就夠</b></h1>
+    <p class="lede">Nido Player 是免費的 Android 影片播放器。手機裡的、家裡 NAS 上的影片，點了就播，播放時沒有廣告。</p>
+    <div class="hero__get"><div><a class="get " href="https://play.google.com/store/apps/details?id=com.yongdong.padplayer&amp;hl=zh-TW">到 Google Play 免費下載</a><small>Android 7.0 以上，不用註冊</small></div><figure class="qr"><img src="assets/qr.svg" alt="開啟 Google Play 下載頁的 QR code" width="132" height="132"><figcaption>手機掃描下載</figcaption></figure></div>
   </div>
-</section>
-<section class="take" id="take">
-  <p class="lede">Nido Player 是 Android 上的影片播放器。上面這一格就是它的操作方式：按播放，然後直接在畫面上滑。<small>滑鼠也可以：按住左右兩側上下拖</small></p>
-  <div><a class="get " href="https://play.google.com/store/apps/details?id=com.yongdong.padplayer&amp;hl=zh-TW">到 Google Play 免費下載</a><small>Android 7.0 以上，不用註冊</small></div>
-  <figure class="qr"><img src="assets/qr.svg" alt="開啟 Google Play 下載頁的 QR code" width="132" height="132"><figcaption>手機掃描下載</figcaption></figure>
-</section>
-
-<section class="shelf" id="shelf">
-  <div class="shelf__top">
-    <div><h2>每部影片都有封面</h2><p>封面抽自影片本身，找片用眼睛找。這裡放的是我們自己幾支 App 的預告片，點了就在上面播，會記得你看到哪裡。</p></div>
-    <div class="tools"><input id="filter" type="search" placeholder="用關鍵字篩選" aria-label="用關鍵字篩選" autocomplete="off"><label class="ghost"><input type="checkbox" id="ghost" role="switch"><i></i><span>無痕</span></label></div>
+  <div class="phone phone--hero"><video class="clip" src="assets/clip/zh_find.mp4" poster="assets/clip/zh_find.webp" width="480" height="1040" muted playsinline preload="none" aria-label="App 操作示範，在手機上實際錄的畫面" id="tour"></video></div>
+  <div class="steps" id="steps">
+    <button type="button" data-clip="find" aria-pressed="true"><b>找片</b><span>每部影片都有封面，看圖找，點了就播。</span></button><button type="button" data-clip="volume" aria-pressed="false"><b>音量</b><span>右邊緣往上滑，最高 200%，超過 100% 會變紅提醒。</span></button><button type="button" data-clip="speed" aria-pressed="false"><b>變速</b><span>0.5 到 4 倍，七檔直接點。</span></button><button type="button" data-clip="subtitle" aria-pressed="false"><b>字幕</b><span>大小和樣式邊看邊調，馬上看到結果。</span></button><button type="button" data-clip="more" aria-pressed="false"><b>更多</b><span>畫質增強、音效、播完接什麼，都在右上角的選單。</span></button>
+    <p class="steps__say" id="stepsay">每部影片都有封面，看圖找，點了就播。</p>
+    <button class="steps__stop" id="tourstop" type="button">暫停示範</button>
   </div>
-  <p class="shelf__say" id="shelfsay" role="status"></p>
-  <div class="wall" id="wall"><button class="card" type="button" data-film="0"><span class="card__pic"><img src="assets/still/cover.webp" alt="" width="960" height="540" loading="lazy"><em>00:46</em><u></u></span><b>留一盞燈.mp4</b><small>示範短片</small></button><button class="card" type="button" data-film="1"><span class="card__pic"><img src="assets/still/home_zh.webp" alt="" width="960" height="540" loading="lazy"><em>00:30</em><u></u></span><b>拼出一個家.mp4</b><small></small></button><button class="card" type="button" data-film="2"><span class="card__pic"><img src="assets/still/math_zh.webp" alt="" width="960" height="540" loading="lazy"><em>00:30</em><u></u></span><b>數學遊樂園.mp4</b><small></small></button><button class="card" type="button" data-film="3"><span class="card__pic"><img src="assets/still/number_zh.webp" alt="" width="960" height="540" loading="lazy"><em>00:30</em><u></u></span><b>數字合成對戰.mp4</b><small></small></button><button class="card" type="button" data-film="4"><span class="card__pic"><img src="assets/still/nido_zh.webp" alt="" width="960" height="540" loading="lazy"><em>00:30</em><u></u></span><b>Nido Player 介紹.mp4</b><small></small></button></div>
 </section>
 
 <section class="moves" id="moves">
-  <div class="moves__say"><h2>手指放哪裡，就調哪裡</h2><p>不用找按鈕。畫面分成三塊，點任何一個手勢看它怎麼動。</p></div>
-  <div class="map" id="map">
-    <div class="map__pic"><img src="assets/still/storm.webp" alt="" width="1672" height="941" loading="lazy"><img class="map__next" src="assets/still/cover.webp" alt="" width="1200" height="675" loading="lazy"></div>
-    <div class="map__zones"><button type="button" data-move="bright"><span>左邊緣 上下滑</span><b>亮度</b></button><button type="button" data-move="swap"><span>中央 上下滑</span><b>換上一部、下一部</b></button><button type="button" data-move="volume"><span>右邊緣 上下滑</span><b>音量 200%</b></button></div>
-    <div class="hud" aria-hidden="true"><div><span></span><i><b></b></i><em></em></div></div>
-    <i class="finger"></i><i class="finger finger--2"></i>
+  <div class="moves__say"><h2>手指放哪裡，就調哪裡</h2><p>不用找按鈕。下面這支手機可以真的操作，用的是跟 App 一樣的手勢，裡面放的是我們做的示範短片。<small>滑鼠也可以：按住左右兩側上下拖</small></p></div>
+  <div class="stage" id="stage" role="group" aria-label="手勢試玩" data-size="1" data-style="1">
+    <div class="screen" id="screen"><video id="video" playsinline preload="none" crossorigin="anonymous" poster="assets/still/lantern.webp" src="assets/film/lantern.mp4"></video></div>
+    <div class="shade"></div>
+    <div class="edge edge--l" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zM11 2h2v3h-2zM11 19h2v3h-2zM2 11h3v2H2zM19 11h3v2h-3zM4.200 5.600l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 17.700l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 6.300l2.100-2.100 1.400 1.400-2.100 2.100zM4.200 18.400l2.100-2.100 1.400 1.400-2.100 2.100z"/></svg><i></i><span>亮度</span></div>
+    <div class="edge edge--r" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500h3.500L12 5v14l-5.500-4.500H3zM14 8.200a4.600 4.600 0 0 1 0 7.600zM15.500 4.500a8.300 8.300 0 0 1 0 15v-2.100a6.300 6.300 0 0 0 0-10.800z"/></svg><i></i><span>音量</span></div>
+    <div class="hud" id="hud" aria-hidden="true"><div><span id="hudicon"></span><i><b id="hudbar"></b></i><em id="hudnum"></em></div><p id="hudwarn">音量超過 100% 可能損壞喇叭</p></div>
+    <p class="toast" id="toast" role="status"></p>
+    <button class="big" id="big" type="button" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c0-1 1.1-1.6 2-1.1l10 6.7c.8.5.8 1.7 0 2.2l-10 6.8c-.9.6-2-.1-2-1.1z"/></svg></button>
+    <div class="snap" id="snap" hidden><img alt=""><div><p>截好了，只有畫面，沒有按鈕</p><a download>存下來</a></div></div>
+    <div class="speeds" id="speeds" role="group" aria-label="播放速度" hidden><button type="button" data-speed="0.5" aria-pressed="false">0.5×</button><button type="button" data-speed="0.75" aria-pressed="false">0.75×</button><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="1.5" aria-pressed="false">1.5×</button><button type="button" data-speed="2" aria-pressed="false">2×</button><button type="button" data-speed="3" aria-pressed="false">3×</button><button type="button" data-speed="4" aria-pressed="false">4×</button></div>
+    <div class="foot">
+      <button class="cue" id="cue" type="button" hidden></button>
+      <div class="subs">
+        <p class="sub" id="head"><span>按播放，然後在畫面上滑</span></p>
+        <p class="sub sub--line" id="line" hidden><span></span></p>
+      </div>
+      <div class="ctl" id="ctl">
+        <input class="seek" id="seek" type="range" min="0" max="460" value="0" aria-label="播放進度">
+        <button type="button" id="prev" aria-label="上一部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.4v14H6zM19 6.2v11.6c0 .9-1 1.4-1.7.9L9.5 13c-.6-.5-.6-1.4 0-1.9l7.8-5.8c.7-.5 1.7 0 1.7.9z"/></svg></button>
+        <button type="button" id="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c0-1 1.1-1.6 2-1.1l10 6.7c.8.5.8 1.7 0 2.2l-10 6.8c-.9.6-2-.1-2-1.1z"/></svg></button>
+        <button type="button" id="next" aria-label="下一部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.600 5H18v14h-2.400zM5 6.2v11.600c0 .9 1 1.400 1.700.9l7.800-5.800c.6-.5.6-1.400 0-1.900L6.700 5.300C6 4.800 5 5.300 5 6.200z"/></svg></button>
+        <span class="time"><b id="now">00:00</b><i> / <span id="len">00:46</span></i></span>
+        <span class="file" id="file">留一盞燈.mp4</span>
+        <button type="button" class="rate" id="rate" aria-label="播放速度" aria-expanded="false">1×</button>
+        <button type="button" id="cc" aria-label="字幕" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.500 5h15A2.500 2.500 0 0 1 22 7.500v9a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 16.500v-9A2.500 2.500 0 0 1 4.500 5zM5 11.500v1.800h4v-1.800zm6 0v1.800h8v-1.800zM5 14.700v1.800h8v-1.800zm10 0v1.800h4v-1.800z"/></svg></button>
+        <button type="button" id="shot" aria-label="截圖"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 4.500h6l1.500 2H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.500a2 2 0 0 1 2-2h3.500zM12 9a4.200 4.200 0 1 0 0 8.400A4.200 4.200 0 0 0 12 9zm0 2a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400z"/></svg></button>
+        <button type="button" id="fit" aria-label="畫面比例"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 5h15A2.500 2.500 0 0 1 22 7.500v9a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 16.500v-9A2.500 2.500 0 0 1 4.500 5zm0 2a.5.5 0 0 0-.5.5v9c0 .3.2.5.5.5h15a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5zM13.500 8.500H18V13h-1.800v-2.700h-2.700zM6 11h1.800v2.700h2.700v1.800H6z"/></svg></button>
+        <button type="button" id="full" aria-label="全螢幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+        <div class="ccbox" id="ccbox" hidden>
+          <p>字幕</p><div role="group" aria-label="字幕"><button type="button" data-cc="1" aria-pressed="true">開啟</button><button type="button" data-cc="0" aria-pressed="false">關閉</button></div>
+          <p>字幕大小</p><div role="group" aria-label="字幕大小"><button type="button" data-size="0" aria-pressed="false">S</button><button type="button" data-size="1" aria-pressed="true">M</button><button type="button" data-size="2" aria-pressed="false">L</button><button type="button" data-size="3" aria-pressed="false">XL</button></div>
+          <p>字幕樣式</p><div role="group" aria-label="字幕樣式"><button type="button" data-style="0" aria-pressed="false">半透</button><button type="button" data-style="1" aria-pressed="true">描邊</button><button type="button" data-style="2" aria-pressed="false">黑底</button></div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="moves__list"><button type="button" data-move="seek"><b>左右滑</b><span>快轉、倒退，邊滑邊看畫面</span></button><button type="button" data-move="tap"><b>雙擊左右</b><span>一次 10 秒，連點會累加</span></button><button type="button" data-move="speed"><b>長按</b><span>變速 0.5 到 4 倍，左右滑選檔</span></button><button type="button" data-move="zoom"><b>雙指捏合</b><span>放大到 5 倍，可以拖著看</span></button><button type="button" data-move="exit"><b>兩指雙擊</b><span>立刻關掉 App</span></button></div>
+  <dl class="moves__list"><div><dt>左邊緣上下滑</dt><dd>調亮度</dd></div><div><dt>右邊緣上下滑</dt><dd>調音量，最高 200%</dd></div><div><dt>中央上下滑</dt><dd>換上一部、下一部</dd></div><div><dt>左右滑</dt><dd>快轉、倒退，邊滑邊看畫面</dd></div><div><dt>雙擊左右</dt><dd>一次 10 秒，連點會累加</dd></div><div><dt>長按</dt><dd>變速 0.5 到 4 倍，左右滑選檔</dd></div><div><dt>雙指捏合</dt><dd>放大到 5 倍，可以拖著看</dd></div><div><dt>兩指雙擊</dt><dd>立刻關掉 App（網頁上不會動作）</dd></div></dl>
 </section>
 
 <section class="nas" id="nas">
-  <img src="assets/still/cottage.webp" alt="" width="1254" height="1254" loading="lazy">
+  <div class="phone "><img src="assets/screen/zh_nas.webp" alt="Nido 的「網路」分頁，列出家裡的 NAS 和電腦" width="640" height="1387" loading="lazy"></div>
   <div><h2><span>影片放在家裡</span> <span>手機直接看</span></h2><p>連上家裡的 Wi-Fi，NAS 和電腦的共用資料夾會自己出現在清單裡，點進去就能播。</p><dl><dt>不用先複製</dt><dd>用 SMB 直接串流，拖進度也跟得上。</dd><dt>看過的先留著</dt><dd>看過的片段會暫存在手機，倒退重看不必再下載一次。</dd><dt>出門前先抓下來</dt><dd>整部下載到手機，路上沒有網路也能看。</dd></dl></div>
 </section>
 
-<section class="clean">
+<section class="clean" id="clean">
   <div><h2>影片開始播，廣告就不見</h2><p>Nido 免費，廣告只放在選片和設定的頁面。播放畫面裡沒有橫幅，也不會跳出全螢幕廣告，暫停時也一樣。</p><dl><div><dt>畫質增強</dt><dd>清晰增強、動畫、老片修復三種。</dd></div><div><dt>平衡音量</dt><dd>小聲的對白拉高，突然的大聲壓低。</dd></div><div><dt>音效模式</dt><dd>標準、電影、人聲、音樂。</dd></div><div><dt>鎖定觸控</dt><dd>躺著看、拿給小孩看都不怕誤觸。</dd></div><div><dt>子母畫面</dt><dd>回到主畫面，影片縮成小視窗繼續播。</dd></div><div><dt>無痕模式</dt><dd>不留下任何觀看紀錄。</dd></div></dl></div>
-  <figure><img src="assets/screen/zh_library.webp" alt="片庫畫面" width="640" height="1300" loading="lazy"></figure><figure><img src="assets/screen/zh_panel.webp" alt="播放器的「⋯」面板" width="640" height="1300" loading="lazy"></figure>
+  <div class="phone "><img src="assets/screen/zh_library.webp" alt="片庫畫面" width="640" height="1387" loading="lazy"></div><div class="phone "><img src="assets/screen/zh_enhance.webp" alt="設定裡的畫質增強" width="640" height="1387" loading="lazy"></div>
 </section>
 
 <section class="look" id="look">
+  <div>
   <h2>換個樣子</h2><p>App 有四種外觀、四種點綴色。在這裡選，整個網站會跟著換。</p>
   <fieldset class="modes"><legend>外觀</legend><label class="pick pick--system"><input type="radio" name="look" value="system" checked><span>跟隨系統</span></label><label class="pick pick--dark"><input type="radio" name="look" value="dark"><span>深色</span></label><label class="pick pick--black"><input type="radio" name="look" value="black"><span>純黑</span></label><label class="pick pick--light"><input type="radio" name="look" value="light"><span>淺色</span></label></fieldset>
   <fieldset class="tints"><legend>點綴色</legend><label class="pick pick--cyan"><input type="radio" name="accent" value="cyan"><span>電光青</span></label><label class="pick pick--amber"><input type="radio" name="accent" value="amber" checked><span>戲院金</span></label><label class="pick pick--blue"><input type="radio" name="accent" value="blue"><span>鈷藍</span></label><label class="pick pick--emerald"><input type="radio" name="accent" value="emerald"><span>翡翠綠</span></label></fieldset>
+  </div>
+  <div class="phone "><video class="clip" src="assets/clip/zh_themes.mp4" poster="assets/clip/zh_themes.webp" width="480" height="1040" muted playsinline preload="none" aria-label="在 App 設定裡切換外觀與點綴色" loop data-loop></video></div>
 </section>
 
 <section class="faq" id="faq">
@@ -125,7 +121,7 @@
 </footer>
 <div class="dock"><a class="get get--dock" href="https://play.google.com/store/apps/details?id=com.yongdong.padplayer&amp;hl=zh-TW">免費下載</a></div>
 <template id="icons"><i data-k="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c0-1 1.1-1.6 2-1.1l10 6.7c.8.5.8 1.7 0 2.2l-10 6.8c-.9.6-2-.1-2-1.1z"/></svg></i><i data-k="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.2v15H7zM13.8 4.5H17v15h-3.2z"/></svg></i><i data-k="bright"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zM11 2h2v3h-2zM11 19h2v3h-2zM2 11h3v2H2zM19 11h3v2h-3zM4.200 5.600l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 17.700l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 6.300l2.100-2.100 1.400 1.400-2.100 2.100zM4.200 18.400l2.100-2.100 1.400 1.400-2.100 2.100z"/></svg></i><i data-k="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500h3.500L12 5v14l-5.500-4.500H3zM14 8.200a4.600 4.600 0 0 1 0 7.600zM15.500 4.500a8.300 8.300 0 0 1 0 15v-2.100a6.300 6.300 0 0 0 0-10.800z"/></svg></i></template>
-<script id="data" type="application/json">{"films":[{"id":"lantern","name":"留一盞燈","src":"assets/film/lantern.mp4","len":46,"fill":true,"lines":[[1,4.4,"「等我回來，妳可要帶牠來接我呀。」"],[5,8.8,"「妳替我留一盞燈，我就認得回家的路。」"],[10,13.4,"那天傍晚，整片海岸都暗了。"],[14,18.6,"小禾望著浪花，再也找不到那片紅帆。"],[20.2,23.6,"「外婆還在等我們的燈。」"],[24.2,27.6,"「那我們就點亮它。」"],[29,32,"雨停了，海上有一點紅。"],[32.8,35.8,"她看見光了。"],[37.4,41.6,"「我就說，我認得回家的路。」"]]},{"id":"home","name":"拼出一個家","src":"https://stevechou168.github.io/spell-a-home/assets/film/zh.mp4","len":30},{"id":"math","name":"數學遊樂園","src":"https://stevechou168.github.io/math-arcade/assets/film/zh.mp4","len":30},{"id":"number","name":"數字合成對戰","src":"https://stevechou168.github.io/number-merge-battle/assets/film/zh.mp4","len":30},{"id":"nido","name":"Nido Player 介紹","src":"assets/film/nido_zh.mp4","len":30}],"speeds":[0.5,0.75,1,1.5,2,3,4],"player":{"label":"Nido Player 試玩","play":"播放","pause":"暫停","seek":"播放進度","speed":"播放速度","subs":"字幕","subsOff":"關閉","subsOn":"開啟","size":"字幕大小","style":"字幕樣式","styles":["半透","描邊","黑底"],"fit":"畫面比例","fits":["填滿","完整畫面"],"shot":"截圖","shotDone":"截好了，只有畫面，沒有按鈕","save":"存下來","full":"全螢幕","resume":"續播 {t}","from":"接著上次的 {t}","next":"下一部","prev":"上一部","bright":"亮度","volume":"音量","warn":"音量超過 100% 可能損壞喇叭","none":"這部影片找不到字幕","lost":"這部片現在讀不到，先看別部","zoom":"放大 {n} 倍","cues":{"bright":"太暗了？左邊往上滑","zoom":"她的船在哪裡？放大找找","volume":"太小聲？右邊往上滑","shot":"喜歡這一幕？截下來"},"mouse":"滑鼠也可以：按住左右兩側上下拖"},"shelf":{"h":"每部影片都有封面","p":"封面抽自影片本身，找片用眼睛找。這裡放的是我們自己幾支 App 的預告片，點了就在上面播，會記得你看到哪裡。","filter":"用關鍵字篩選","off":"無痕","offP":"無痕開著，這裡不會記住你看到哪裡","none":"沒有符合「{q}」的影片","intro":"Nido Player 介紹","at":"看到 {t}"}}</script>
+<script id="data" type="application/json">{"films":[{"id":"lantern","name":"留一盞燈","src":"assets/film/lantern.mp4","len":46,"fill":true,"lines":[[1,4.4,"「等我回來，妳可要帶牠來接我呀。」"],[5,8.8,"「妳替我留一盞燈，我就認得回家的路。」"],[10,13.4,"那天傍晚，整片海岸都暗了。"],[14,18.6,"小禾望著浪花，再也找不到那片紅帆。"],[20.2,23.6,"「外婆還在等我們的燈。」"],[24.2,27.6,"「那我們就點亮它。」"],[29,32,"雨停了，海上有一點紅。"],[32.8,35.8,"她看見光了。"],[37.4,41.6,"「我就說，我認得回家的路。」"]]},{"id":"nido","name":"Nido Player 介紹","src":"assets/film/nido_zh.mp4","len":30}],"speeds":[0.5,0.75,1,1.5,2,3,4],"player":{"label":"手勢試玩","head":"按播放，然後在畫面上滑","play":"播放","pause":"暫停","seek":"播放進度","speed":"播放速度","subs":"字幕","subsOff":"關閉","subsOn":"開啟","size":"字幕大小","style":"字幕樣式","styles":["半透","描邊","黑底"],"fit":"畫面比例","fits":["填滿","完整畫面"],"shot":"截圖","shotDone":"截好了，只有畫面，沒有按鈕","save":"存下來","full":"全螢幕","resume":"續播 {t}","from":"接著上次的 {t}","next":"下一部","prev":"上一部","bright":"亮度","volume":"音量","warn":"音量超過 100% 可能損壞喇叭","none":"這部影片找不到字幕","lost":"這部片現在讀不到，先看別部","zoom":"放大 {n} 倍","cues":{"bright":"太暗了？左邊往上滑","zoom":"她的船在哪裡？放大找找","volume":"太小聲？右邊往上滑","shot":"喜歡這一幕？截下來"},"mouse":"滑鼠也可以：按住左右兩側上下拖"},"tour":{"label":"App 操作示範，在手機上實際錄的畫面","pause":"暫停示範","play":"播放示範","list":[["find","找片","每部影片都有封面，看圖找，點了就播。"],["volume","音量","右邊緣往上滑，最高 200%，超過 100% 會變紅提醒。"],["speed","變速","0.5 到 4 倍，七檔直接點。"],["subtitle","字幕","大小和樣式邊看邊調，馬上看到結果。"],["more","更多","畫質增強、音效、播完接什麼，都在右上角的選單。"]]}}</script>
 <script src="site.js" defer></script>
 <script data-goatcounter="https://stevechou168.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
