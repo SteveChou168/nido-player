@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-look="light" data-accent="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nido Player: Android video player with gestures, NAS streaming, 200% volume</title>
+<meta name="description" content="Nido Player is a video player for Android. Swipe for brightness and up to 200% volume, hold to change speed, pinch to zoom, style your subtitles and stream from your NAS. No ads while a video plays. Try the gestures right here.">
+<link rel="canonical" href="https://stevechou168.github.io/nido-player/en/">
+<link rel="alternate" hreflang="zh-Hant" href="https://stevechou168.github.io/nido-player/">
+<link rel="alternate" hreflang="en" href="https://stevechou168.github.io/nido-player/en/">
+<link rel="alternate" hreflang="x-default" href="https://stevechou168.github.io/nido-player/en/">
+<meta name="theme-color" content="#eef1f4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nido Player: Android video player with gestures, NAS streaming, 200% volume">
+<meta property="og:description" content="Nido Player is a video player for Android. Swipe for brightness and up to 200% volume, hold to change speed, pinch to zoom, style your subtitles and stream from your NAS. No ads while a video plays. Try the gestures right here.">
+<meta property="og:url" content="https://stevechou168.github.io/nido-player/en/">
+<meta property="og:image" content="https://stevechou168.github.io/nido-player/assets/og_en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<script>(function (d, s) { try { s = JSON.parse(localStorage.getItem('nido.look')) || {}; } catch (e) { s = {}; } var m = s.look || 'system'; d.dataset.look = m === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : m; d.dataset.accent = s.accent || 'amber'; })(document.documentElement);</script>
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"MobileApplication","name":"Nido Player","alternateName":"Nido Video Player","operatingSystem":"Android 7.0+","applicationCategory":"MultimediaApplication","description":"Nido Player is a video player for Android. Swipe for brightness and up to 200% volume, hold to change speed, pinch to zoom, style your subtitles and stream from your NAS. No ads while a video plays. Try the gestures right here.","url":"https://stevechou168.github.io/nido-player/en/","image":"https://stevechou168.github.io/nido-player/assets/icon-192.png","installUrl":"https://play.google.com/store/apps/details?id=com.yongdong.padplayer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"SteveChou168","url":"https://stevechou168.github.io/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"My phone cannot open RMVB, WMV or TS videos. What can I do?","acceptedAnswer":{"@type":"Answer","text":"Nido Player plays RMVB, MKV, WMV, TS, MP4 and AVI directly, with no converting. Some phones do not treat RMVB as video, so it will not show in the library. Open the file from your file manager and choose Nido Player under \"Open with\"."}},{"@type":"Question","name":"How do I watch videos from a NAS or computer on my phone?","acceptedAnswer":{"@type":"Answer","text":"Put the phone and the NAS on the same network and open the Network tab in Nido. It lists the servers it finds. Tap plus, enter your login, then browse and play like any folder. Windows shared folders work too. The connection is SMB."}},{"@type":"Question","name":"The video is too quiet. What can I do?","acceptedAnswer":{"@type":"Answer","text":"While it plays, swipe up on the right edge. Past 100% it keeps getting louder, up to 200%. That is software gain and small speakers can be damaged by it, so the bar turns red above 100%. If only the dialogue is quiet, volume leveling is easier on the ears."}},{"@type":"Question","name":"How do I add subtitles?","acceptedAnswer":{"@type":"Answer","text":"Pick built-in subtitles directly. For videos on your phone, give the subtitle file the same name as the video and keep both in one folder, then tap the subtitle button. Hold the button to change size, style and position, or to choose a file yourself."}},{"@type":"Question","name":"Are there ads? Does it cost anything?","acceptedAnswer":{"@type":"Answer","text":"It is free. There is a banner on the pages where you browse videos and one ad in Settings. The player has no ads."}},{"@type":"Question","name":"Does it remember what I watched?","acceptedAnswer":{"@type":"Answer","text":"It remembers where you stopped in each video so you can carry on. You can delete entries one by one or clear them all. To leave no trace, turn on incognito or switch off history in Settings."}},{"@type":"Question","name":"My phone is locked to portrait. Can I still watch sideways?","acceptedAnswer":{"@type":"Answer","text":"Yes. The rotate button in the player switches between portrait and landscape without touching your phone settings."}},{"@type":"Question","name":"Which phones does it run on?","acceptedAnswer":{"@type":"Answer","text":"64-bit phones and tablets with Android 7.0 or later. The app comes in 11 languages. There is no iPhone version yet."}}]}]</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="#main"><img src="../assets/icon.webp" alt="" width="40" height="40"><span>Nido Player</span></a>
+  <nav><a href="#shelf">Library</a><a href="#moves">Gestures</a><a href="#nas">NAS</a><a href="#look">Themes</a><a href="#faq">FAQ</a></nav>
+  <details class="menu"><summary>Menu</summary><div><a href="#shelf">Library</a><a href="#moves">Gestures</a><a href="#nas">NAS</a><a href="#look">Themes</a><a href="#faq">FAQ</a><a class="menu__lang" href="../" lang="zh-Hant">中文</a></div></details>
+  <a class="get get--bar" href="https://play.google.com/store/apps/details?id=com.yongdong.padplayer&amp;hl=en">Get it free</a>
+  <a class="lang" href="../" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+</header>
+<main id="main">
+<section class="stage" id="stage" aria-label="Try Nido Player" data-size="1" data-style="1">
+  <div class="screen" id="screen"><video id="video" playsinline preload="none" crossorigin="anonymous" poster="../assets/still/lantern.webp" src="../assets/film/lantern.mp4"></video></div>
+  <div class="shade"></div>
+  <div class="edge edge--l" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zM11 2h2v3h-2zM11 19h2v3h-2zM2 11h3v2H2zM19 11h3v2h-3zM4.200 5.600l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 17.700l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 6.300l2.100-2.100 1.400 1.400-2.100 2.100zM4.200 18.400l2.100-2.100 1.400 1.400-2.100 2.100z"/></svg><i></i><span>Brightness</span></div>
+  <div class="edge edge--r" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500h3.500L12 5v14l-5.500-4.500H3zM14 8.200a4.600 4.600 0 0 1 0 7.600zM15.500 4.500a8.300 8.300 0 0 1 0 15v-2.100a6.300 6.300 0 0 0 0-10.800z"/></svg><i></i><span>Volume</span></div>
+  <div class="hud" id="hud" aria-hidden="true"><div><span id="hudicon"></span><i><b id="hudbar"></b></i><em id="hudnum"></em></div><p id="hudwarn">Above 100% may damage the speaker</p></div>
+  <p class="toast" id="toast" role="status"></p>
+  <button class="big" id="big" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c0-1 1.1-1.6 2-1.1l10 6.7c.8.5.8 1.7 0 2.2l-10 6.8c-.9.6-2-.1-2-1.1z"/></svg></button>
+  <div class="snap" id="snap" hidden><img alt=""><div><p>Got it: just the picture, no buttons</p><a download>Save it</a></div></div>
+  <div class="speeds" id="speeds" role="group" aria-label="Speed" hidden><button type="button" data-speed="0.5" aria-pressed="false">0.5×</button><button type="button" data-speed="0.75" aria-pressed="false">0.75×</button><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="1.5" aria-pressed="false">1.5×</button><button type="button" data-speed="2" aria-pressed="false">2×</button><button type="button" data-speed="3" aria-pressed="false">3×</button><button type="button" data-speed="4" aria-pressed="false">4×</button></div>
+  <div class="foot">
+    <button class="cue" id="cue" type="button" hidden></button>
+    <div class="subs">
+      <h1 class="sub" id="head"><span><b>One player for every</b> <b>video on your phone</b></span></h1>
+      <p class="sub sub--line" id="line" hidden><span></span></p>
+    </div>
+    <div class="ctl" id="ctl">
+      <input class="seek" id="seek" type="range" min="0" max="460" value="0" aria-label="Position">
+      <button type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.4v14H6zM19 6.2v11.6c0 .9-1 1.4-1.7.9L9.5 13c-.6-.5-.6-1.4 0-1.9l7.8-5.8c.7-.5 1.7 0 1.7.9z"/></svg></button>
+      <button type="button" id="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c0-1 1.1-1.6 2-1.1l10 6.7c.8.5.8 1.7 0 2.2l-10 6.8c-.9.6-2-.1-2-1.1z"/></svg></button>
+      <button type="button" id="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.600 5H18v14h-2.400zM5 6.2v11.600c0 .9 1 1.400 1.700.9l7.800-5.800c.6-.5.6-1.400 0-1.900L6.700 5.300C6 4.800 5 5.300 5 6.200z"/></svg></button>
+      <span class="time"><b id="now">00:00</b><i> / <span id="len">00:46</span></i></span>
+      <span class="file" id="file">Leave a lamp lit.mp4</span>
+      <button type="button" class="rate" id="rate" aria-label="Speed" aria-expanded="false">1×</button>
+      <button type="button" id="cc" aria-label="Subtitles" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.500 5h15A2.500 2.500 0 0 1 22 7.500v9a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 16.500v-9A2.500 2.500 0 0 1 4.500 5zM5 11.500v1.800h4v-1.800zm6 0v1.800h8v-1.800zM5 14.700v1.800h8v-1.800zm10 0v1.800h4v-1.800z"/></svg></button>
+      <button type="button" id="shot" aria-label="Screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 4.500h6l1.500 2H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.500a2 2 0 0 1 2-2h3.500zM12 9a4.200 4.200 0 1 0 0 8.400A4.200 4.200 0 0 0 12 9zm0 2a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400z"/></svg></button>
+      <button type="button" id="fit" aria-label="Picture size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 5h15A2.500 2.500 0 0 1 22 7.500v9a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 16.500v-9A2.500 2.500 0 0 1 4.500 5zm0 2a.5.5 0 0 0-.5.5v9c0 .3.2.5.5.5h15a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5zM13.500 8.500H18V13h-1.800v-2.700h-2.700zM6 11h1.800v2.700h2.700v1.800H6z"/></svg></button>
+      <button type="button" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+      <div class="ccbox" id="ccbox" hidden>
+        <p>Subtitles</p><div role="group" aria-label="Subtitles"><button type="button" data-cc="1" aria-pressed="true">On</button><button type="button" data-cc="0" aria-pressed="false">Off</button></div>
+        <p>Subtitle size</p><div role="group" aria-label="Subtitle size"><button type="button" data-size="0" aria-pressed="false">S</button><button type="button" data-size="1" aria-pressed="true">M</button><button type="button" data-size="2" aria-pressed="false">L</button><button type="button" data-size="3" aria-pressed="false">XL</button></div>
+        <p>Subtitle style</p><div role="group" aria-label="Subtitle style"><button type="button" data-style="0" aria-pressed="false">Shaded</button><button type="button" data-style="1" aria-pressed="true">Outline</button><button type="button" data-style="2" aria-pressed="false">Black box</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="take" id="take">
+  <p class="lede">Nido Player is a video player for Android. The screen above works the way the app does: press play, then put your fingers on the picture itself.<small>A mouse works too: hold and drag up or down at either side</small></p>
+  <div><a class="get " href="https://play.google.com/store/apps/details?id=com.yongdong.padplayer&amp;hl=en">Get it free on Google Play</a><small>Android 7.0 or later, no account</small></div>
+  <figure class="qr"><img src="../assets/qr.svg" alt="QR code that opens the Google Play page" width="132" height="132"><figcaption>Scan to download</figcaption></figure>
+</section>
+
+<section class="shelf" id="shelf">
+  <div class="shelf__top">
+    <div><h2>Every video gets a cover</h2><p>Covers come from the videos themselves, so you find things by looking. These are trailers for our own apps. Click one and it plays above, and the page remembers where you stopped.</p></div>
+    <div class="tools"><input id="filter" type="search" placeholder="Filter by keyword" aria-label="Filter by keyword" autocomplete="off"><label class="ghost"><input type="checkbox" id="ghost" role="switch"><i></i><span>Incognito</span></label></div>
+  </div>
+  <p class="shelf__say" id="shelfsay" role="status"></p>
+  <div class="wall" id="wall"><button class="card" type="button" data-film="0"><span class="card__pic"><img src="../assets/still/cover.webp" alt="" width="960" height="540" loading="lazy"><em>00:46</em><u></u></span><b>Leave a lamp lit.mp4</b><small>Demo film</small></button><button class="card" type="button" data-film="1"><span class="card__pic"><img src="../assets/still/home_en.webp" alt="" width="960" height="540" loading="lazy"><em>00:30</em><u></u></span><b>Spell a Home.mp4</b><small></small></button><button class="card" type="button" data-film="2"><span class="card__pic"><img src="../assets/still/math_en.webp" alt="" width="960" height="540" loading="lazy"><em>00:30</em><u></u></span><b>Math Arcade.mp4</b><small></small></button><button class="card" type="button" data-film="3"><span class="card__pic"><img src="../assets/still/number_en.webp" alt="" width="960" height="540" loading="lazy"><em>00:30</em><u></u></span><b>Number Merge Battle.mp4</b><small></small></button><button class="card" type="button" data-film="4"><span class="card__pic"><img src="../assets/still/nido_en.webp" alt="" width="960" height="540" loading="lazy"><em>00:30</em><u></u></span><b>Meet Nido Player.mp4</b><small></small></button></div>
+</section>
+
+<section class="moves" id="moves">
+  <div class="moves__say"><h2>Your thumb is already there</h2><p>No buttons to hunt for. The picture has three areas. Pick any gesture to see it move.</p></div>
+  <div class="map" id="map">
+    <div class="map__pic"><img src="../assets/still/storm.webp" alt="" width="1672" height="941" loading="lazy"><img class="map__next" src="../assets/still/cover.webp" alt="" width="1200" height="675" loading="lazy"></div>
+    <div class="map__zones"><button type="button" data-move="bright"><span>Swipe the left edge</span><b>Brightness</b></button><button type="button" data-move="swap"><span>Swipe the middle</span><b>Previous or next video</b></button><button type="button" data-move="volume"><span>Swipe the right edge</span><b>Volume 200%</b></button></div>
+    <div class="hud" aria-hidden="true"><div><span></span><i><b></b></i><em></em></div></div>
+    <i class="finger"></i><i class="finger finger--2"></i>
+  </div>
+  <div class="moves__list"><button type="button" data-move="seek"><b>Swipe sideways</b><span>Skip back and forth, with a live picture</span></button><button type="button" data-move="tap"><b>Double-tap a side</b><span>10 seconds each, keep tapping to add more</span></button><button type="button" data-move="speed"><b>Hold</b><span>0.5× to 4×, slide to choose</span></button><button type="button" data-move="zoom"><b>Pinch</b><span>Up to 5×, then drag around</span></button><button type="button" data-move="exit"><b>Two-finger double-tap</b><span>Closes the app at once</span></button></div>
+</section>
+
+<section class="nas" id="nas">
+  <img src="../assets/still/cottage.webp" alt="" width="1254" height="1254" loading="lazy">
+  <div><h2><span>Your videos stay home</span> <span>You watch anywhere in it</span></h2><p>Join your home Wi-Fi and your NAS and shared computer folders turn up in the list by themselves. Open one and play.</p><dl><dt>No copying first</dt><dd>Streams straight over SMB and keeps up when you skip around.</dd><dt>Watched parts stay</dt><dd>What you have seen is kept on the phone, so going back does not download it again.</dd><dt>Take it with you</dt><dd>Download the whole video before you leave and watch without internet.</dd></dl></div>
+</section>
+
+<section class="clean">
+  <div><h2>When the video starts, the ads are gone</h2><p>Nido is free, with ads only where you pick a video and in Settings. The player has no banner and no full-screen ads, not even when you pause.</p><dl><div><dt>Picture enhancement</dt><dd>Sharpen, animation and old video restore.</dd></div><div><dt>Volume leveling</dt><dd>Lifts quiet dialogue, holds down sudden loud parts.</dd></div><div><dt>Sound modes</dt><dd>Standard, movie, dialogue and music.</dd></div><div><dt>Touch lock</dt><dd>No stray taps in bed or in small hands.</dd></div><div><dt>Picture-in-picture</dt><dd>Go to your home screen and it keeps playing in a small window.</dd></div><div><dt>Incognito</dt><dd>Leaves no viewing history.</dd></div></dl></div>
+  <figure><img src="../assets/screen/en_library.webp" alt="The library" width="640" height="1300" loading="lazy"></figure><figure><img src="../assets/screen/en_panel.webp" alt="The ⋯ panel in the player" width="640" height="1300" loading="lazy"></figure>
+</section>
+
+<section class="look" id="look">
+  <h2>Make it yours</h2><p>The app has four looks and four accent colors. Pick one here and this whole website changes with it.</p>
+  <fieldset class="modes"><legend>Look</legend><label class="pick pick--system"><input type="radio" name="look" value="system" checked><span>System</span></label><label class="pick pick--dark"><input type="radio" name="look" value="dark"><span>Dark</span></label><label class="pick pick--black"><input type="radio" name="look" value="black"><span>Black</span></label><label class="pick pick--light"><input type="radio" name="look" value="light"><span>Light</span></label></fieldset>
+  <fieldset class="tints"><legend>Accent color</legend><label class="pick pick--cyan"><input type="radio" name="accent" value="cyan"><span>Electric cyan</span></label><label class="pick pick--amber"><input type="radio" name="accent" value="amber" checked><span>Cinema gold</span></label><label class="pick pick--blue"><input type="radio" name="accent" value="blue"><span>Cobalt</span></label><label class="pick pick--emerald"><input type="radio" name="accent" value="emerald"><span>Emerald</span></label></fieldset>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Questions</h2>
+  <div><details open><summary>My phone cannot open RMVB, WMV or TS videos. What can I do?</summary><p>Nido Player plays RMVB, MKV, WMV, TS, MP4 and AVI directly, with no converting. Some phones do not treat RMVB as video, so it will not show in the library. Open the file from your file manager and choose Nido Player under &quot;Open with&quot;.</p></details><details><summary>How do I watch videos from a NAS or computer on my phone?</summary><p>Put the phone and the NAS on the same network and open the Network tab in Nido. It lists the servers it finds. Tap plus, enter your login, then browse and play like any folder. Windows shared folders work too. The connection is SMB.</p></details><details><summary>The video is too quiet. What can I do?</summary><p>While it plays, swipe up on the right edge. Past 100% it keeps getting louder, up to 200%. That is software gain and small speakers can be damaged by it, so the bar turns red above 100%. If only the dialogue is quiet, volume leveling is easier on the ears.</p></details><details><summary>How do I add subtitles?</summary><p>Pick built-in subtitles directly. For videos on your phone, give the subtitle file the same name as the video and keep both in one folder, then tap the subtitle button. Hold the button to change size, style and position, or to choose a file yourself.</p></details><details><summary>Are there ads? Does it cost anything?</summary><p>It is free. There is a banner on the pages where you browse videos and one ad in Settings. The player has no ads.</p></details><details><summary>Does it remember what I watched?</summary><p>It remembers where you stopped in each video so you can carry on. You can delete entries one by one or clear them all. To leave no trace, turn on incognito or switch off history in Settings.</p></details><details><summary>My phone is locked to portrait. Can I still watch sideways?</summary><p>Yes. The rotate button in the player switches between portrait and landscape without touching your phone settings.</p></details><details><summary>Which phones does it run on?</summary><p>64-bit phones and tablets with Android 7.0 or later. The app comes in 11 languages. There is no iPhone version yet.</p></details></div>
+</section>
+
+<section class="end" id="end"><h2>What are we watching tonight?</h2><p>Your videos stay where they are. Install, open and play.</p><a class="get " href="https://play.google.com/store/apps/details?id=com.yongdong.padplayer&amp;hl=en">Get it free on Google Play</a><figure class="qr"><img src="../assets/qr.svg" alt="QR code that opens the Google Play page" width="132" height="132"><figcaption>Scan to download</figcaption></figure></section>
+</main>
+<footer>
+  <div><b>More from the same studio</b><a href="https://stevechou168.github.io/spell-a-home/en/">Spell a Home</a><a href="https://stevechou168.github.io/math-arcade/en/">Math Arcade</a><a href="https://stevechou168.github.io/number-merge-battle/en/">Number Merge Battle</a><a href="https://stevechou168.github.io/super-volume-up/en/">Super Volume Up</a></div>
+  <div><a href="https://stevechou168.github.io/">Studio home</a><a href="https://stevechou168.github.io/privacy-policy.html">Privacy policy</a><a href="../" lang="zh-Hant">中文</a></div>
+  <small>Google Play and the Google Play logo are trademarks of Google LLC.</small>
+</footer>
+<div class="dock"><a class="get get--dock" href="https://play.google.com/store/apps/details?id=com.yongdong.padplayer&amp;hl=en">Get it free</a></div>
+<template id="icons"><i data-k="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c0-1 1.1-1.6 2-1.1l10 6.7c.8.5.8 1.7 0 2.2l-10 6.8c-.9.6-2-.1-2-1.1z"/></svg></i><i data-k="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.2v15H7zM13.8 4.5H17v15h-3.2z"/></svg></i><i data-k="bright"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zM11 2h2v3h-2zM11 19h2v3h-2zM2 11h3v2H2zM19 11h3v2h-3zM4.200 5.600l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 17.700l1.400-1.400 2.100 2.100-1.400 1.400zM16.300 6.300l2.100-2.100 1.400 1.400-2.100 2.100zM4.200 18.400l2.100-2.100 1.400 1.400-2.100 2.100z"/></svg></i><i data-k="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500h3.500L12 5v14l-5.500-4.500H3zM14 8.200a4.600 4.600 0 0 1 0 7.600zM15.500 4.500a8.300 8.300 0 0 1 0 15v-2.100a6.300 6.300 0 0 0 0-10.800z"/></svg></i></template>
+<script id="data" type="application/json">{"films":[{"id":"lantern","name":"Leave a lamp lit","src":"../assets/film/lantern.mp4","len":46,"fill":true,"lines":[[1,4.4,"\"Bring him to greet me when I sail home.\""],[5,8.8,"\"Leave a lamp lit for me, and I'll know the way.\""],[10,13.4,"That evening the whole coast went dark."],[14,18.6,"Xiaohe could no longer spot the red sail."],[20.2,23.6,"\"Grandma is still waiting for our light.\""],[24.2,27.6,"\"Then let's light it.\""],[29,32,"The rain stopped. A speck of red on the sea."],[32.8,35.8,"She has seen the light."],[37.4,41.6,"\"I told you I'd know the way home.\""]]},{"id":"home","name":"Spell a Home","src":"https://stevechou168.github.io/spell-a-home/assets/film/en.mp4","len":30},{"id":"math","name":"Math Arcade","src":"https://stevechou168.github.io/math-arcade/assets/film/en.mp4","len":30},{"id":"number","name":"Number Merge Battle","src":"https://stevechou168.github.io/number-merge-battle/assets/film/en.mp4","len":30},{"id":"nido","name":"Meet Nido Player","src":"../assets/film/nido_en.mp4","len":30}],"speeds":[0.5,0.75,1,1.5,2,3,4],"player":{"label":"Try Nido Player","play":"Play","pause":"Pause","seek":"Position","speed":"Speed","subs":"Subtitles","subsOff":"Off","subsOn":"On","size":"Subtitle size","style":"Subtitle style","styles":["Shaded","Outline","Black box"],"fit":"Picture size","fits":["Fill","Whole picture"],"shot":"Screenshot","shotDone":"Got it: just the picture, no buttons","save":"Save it","full":"Full screen","resume":"Resume at {t}","from":"Picking up at {t}","next":"Next","prev":"Previous","bright":"Brightness","volume":"Volume","warn":"Above 100% may damage the speaker","none":"No subtitles found for this video","lost":"This video cannot be reached right now","zoom":"Zoom {n}×","cues":{"bright":"Too dark? Swipe up on the left","zoom":"Where is her boat? Zoom in","volume":"Too quiet? Swipe up on the right","shot":"Like this one? Take a screenshot"},"mouse":"A mouse works too: hold and drag up or down at either side"},"shelf":{"h":"Every video gets a cover","p":"Covers come from the videos themselves, so you find things by looking. These are trailers for our own apps. Click one and it plays above, and the page remembers where you stopped.","filter":"Filter by keyword","off":"Incognito","offP":"Incognito is on: nothing is remembered here","none":"No videos match \"{q}\"","intro":"Meet Nido Player","at":"Stopped at {t}"}}</script>
+<script src="../site.js" defer></script>
+<script data-goatcounter="https://stevechou168.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
